@@ -5,15 +5,15 @@
 <style>
 /* Bố cục: thanh tab dính trên cùng, mỗi tab một đầu mục đọc từ trên xuống; bảng là hình thức chính */
 :root{
-  --bg:#f5f6f8; --surface:#ffffff; --fg:#1c2530; --muted:#5b6775; --line:#d9dee5; --bar:#aab6c4; --track:#eceff3;
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#1c2530; --muted:#5b6775; --line:#d9dee5; --bar:#aab6c4; --track:#eceff3; --hot:#c62828; --hot-soft:#fde8e6; --mark:#fff2a8;
   --accent:#0b6b74; --accent-soft:#e2f1f2; --warn:#8a5a00; --warn-soft:#fbf1dc;
   --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#12171d; --surface:#1a212a; --fg:#e7ecf1; --muted:#9aa7b5; --line:#2e3945; --bar:#51606f; --track:#232c36;
+  --bg:#12171d; --surface:#1a212a; --fg:#e7ecf1; --muted:#9aa7b5; --line:#2e3945; --bar:#51606f; --track:#232c36; --hot:#ff8a80; --hot-soft:#43201e; --mark:#5c4d0f;
   --accent:#5cc3cc; --accent-soft:#16343a; --warn:#f0c26a; --warn-soft:#3a2f17; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#12171d; --surface:#1a212a; --fg:#e7ecf1; --muted:#9aa7b5; --line:#2e3945; --bar:#51606f; --track:#232c36;
+  --bg:#12171d; --surface:#1a212a; --fg:#e7ecf1; --muted:#9aa7b5; --line:#2e3945; --bar:#51606f; --track:#232c36; --hot:#ff8a80; --hot-soft:#43201e; --mark:#5c4d0f;
   --accent:#5cc3cc; --accent-soft:#16343a; --warn:#f0c26a; --warn-soft:#3a2f17; color-scheme:dark }
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -26,6 +26,11 @@ nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
 nav.tabs button{font:inherit;font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 12px;border-radius:6px;cursor:pointer}
 nav.tabs button:hover{color:var(--fg)}
 nav.tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+nav.tabs button.hot{color:var(--hot);font-weight:700;border-color:var(--hot)}
+nav.tabs button.hot[aria-selected="true"]{background:var(--hot);color:var(--surface);border-color:var(--hot)}
+mark{background:var(--mark);color:var(--fg);padding:0 3px;border-radius:3px;font-weight:600}
+mark.do{background:var(--hot-soft);color:var(--hot)}
+#dms h2{color:var(--hot)}
 nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{padding-block:22px 48px}
 section.tab{display:flex;flex-direction:column;gap:16px}
@@ -79,7 +84,7 @@ a{color:var(--accent)}
   <button role="tab" data-t="thi-truong">3. Thị trường</button>
   <button role="tab" data-t="quoc-te">4. Quốc tế</button>
   <button role="tab" data-t="dia-phuong">5. Năm địa phương</button>
-  <button role="tab" data-t="dms">6. TT DMS làm gì</button>
+  <button role="tab" class="hot" data-t="dms">6. TT DMS làm gì</button>
   <button role="tab" data-t="bo-y-te">7. Làm việc với Bộ Y tế</button>
   <button role="tab" data-t="ke-hoach">8. Kế hoạch</button>
   <button role="tab" data-t="rui-ro">9. Rủi ro, kiểm chứng, nguồn</button>
@@ -288,24 +293,26 @@ a{color:var(--accent)}
 
 <section class="tab" id="dms" hidden>
   <h2>6. TT DMS làm gì</h2>
-  <p class="lead">TT DMS ra một dòng SPDV mới về chăm sóc sức khỏe người cao tuổi, dựng trên nền ba sản phẩm đang chạy là HIS, HMIS và Home &amp; Clinic, cộng thiết bị của đối tác và AI gọi thăm hỏi. Dòng mới có tên, gói bán, giá và chỉ tiêu riêng, nhưng không viết lại phần lõi.</p>
+  <p class="lead">TT DMS <mark class="do">ra một dòng SPDV mới về chăm sóc sức khỏe người cao tuổi</mark>, dựng trên nền ba sản phẩm đang chạy là <mark>HIS, HMIS và Home &amp; Clinic</mark>, cộng thiết bị của đối tác và AI gọi thăm hỏi. Dòng mới có <mark>tên, gói bán, giá và chỉ tiêu riêng</mark>, nhưng không viết lại phần lõi.</p>
+  <p class="src">Cách đọc tab này: nền vàng là con số và điểm mấu chốt; chữ đỏ là việc phải làm.</p>
   <h3>Dòng SPDV mới gồm những gì</h3>
   <div class="tbl"><table>
     <tr><th>Nền</th><th>Nơi dùng</th><th>Phần bổ sung cho người cao tuổi</th><th>Khách hàng</th></tr>
     <tr><td><b>HMIS</b> (kèm HSSK)</td><td>Trạm y tế, trung tâm y tế</td><td>Danh sách người cao tuổi theo địa bàn; khám định kỳ hằng năm; phân nhóm nguy cơ; quản lý bệnh mạn tính; thăm khám tại nhà; đẩy dữ liệu lên VNeID</td><td>Sở Y tế, UBND tỉnh</td></tr>
-    <tr><td><b>HIS</b> (kèm EMR)</td><td>Bệnh viện, khoa lão</td><td>Hồ sơ lão khoa; đánh giá tổng hợp khi nhập viện; kế hoạch ra viện và chuyển về trạm theo dõi; nhắc tái khám, nhắc thuốc</td><td>Bệnh viện có chuyên khoa lão (cả nước hơn 100)</td></tr>
+    <tr><td><b>HIS</b> (kèm EMR)</td><td>Bệnh viện, khoa lão</td><td>Hồ sơ lão khoa; đánh giá tổng hợp khi nhập viện; kế hoạch ra viện và chuyển về trạm theo dõi; nhắc tái khám, nhắc thuốc</td><td>Bệnh viện có chuyên khoa lão (cả nước <mark>hơn 100</mark>)</td></tr>
     <tr><td><b>Home &amp; Clinic</b></td><td>Cơ sở dưỡng lão, cơ sở bán trú, dịch vụ chăm sóc tại nhà</td><td>Hồ sơ người được chăm sóc; lịch điều dưỡng; thuốc; thu phí; báo cáo cho người nhà</td><td>Cơ sở chăm sóc tư nhân và công lập</td></tr>
     <tr><td><b>Phần dùng chung</b></td><td>Cả ba nơi trên và hộ gia đình</td><td>Bảng điều hành cấp tỉnh trên HOC; kết nối thiết bị đo và nút gọi khẩn cấp; AI gọi thăm hỏi qua HUB AI Y tế; một hồ sơ sức khỏe đi theo người cao tuổi giữa trạm, bệnh viện và cơ sở chăm sóc</td><td>Địa phương, gia đình</td></tr>
   </table></div>
-  <p>Điểm khác biệt của dòng mới là nối được ba nơi chăm sóc bằng một hồ sơ: bệnh viện cho ra viện, trạm y tế theo dõi tại nhà, cơ sở chăm sóc tiếp nhận khi cần. Đối thủ chỉ có HIS hoặc chỉ có ứng dụng người dân sẽ khó làm được điều này.</p>
-  <div class="note">Tên dòng SPDV chưa đặt; tài liệu này tạm gọi là "dòng SPDV chăm sóc người cao tuổi". Việc lập dòng mới cần đi theo quy trình đề xuất SPDV của Công ty (Phiếu đề xuất, Project Charter, Chiến lược, P&amp;L) và Ban CLSP thẩm định.</div>
+  <p>Điểm khác biệt của dòng mới là <mark>nối được ba nơi chăm sóc bằng một hồ sơ</mark>: bệnh viện cho ra viện, trạm y tế theo dõi tại nhà, cơ sở chăm sóc tiếp nhận khi cần. Đối thủ chỉ có HIS hoặc chỉ có ứng dụng người dân sẽ khó làm được điều này.</p>
+  <div class="note">Tên dòng SPDV chưa đặt; tài liệu này tạm gọi là "dòng SPDV chăm sóc người cao tuổi". <mark class="do">Việc phải làm: lập hồ sơ đề xuất SPDV theo quy trình của Công ty (Phiếu đề xuất, Project Charter, Chiến lược, P&amp;L) để Ban CLSP thẩm định.</mark></div>
   <h3>Vì sao TT DMS nên làm</h3>
   <ul>
-    <li>HMIS và HSSK chiếm 93% doanh thu Line Y tế dự phòng và đang chịu rủi ro từ Nền tảng Trạm Y tế xã của Bộ Y tế. Chăm sóc người cao tuổi cho hai sản phẩm này một việc mới.</li>
+    <li>HMIS và HSSK chiếm <mark>93% doanh thu</mark> Line Y tế dự phòng và đang chịu rủi ro từ Nền tảng Trạm Y tế xã của Bộ Y tế. Chăm sóc người cao tuổi cho hai sản phẩm này một việc mới.</li>
     <li>Khám định kỳ miễn phí hằng năm và cập nhật dữ liệu lên VNeID là việc địa phương có ngân sách để làm.</li>
-    <li>VNPT có phần mềm ở 5.417 trạm y tế, tức đã có mặt ở nơi người cao tuổi được chăm sóc.</li>
+    <li>VNPT có phần mềm ở <mark>5.417 trạm y tế</mark>, tức đã có mặt ở nơi người cao tuổi được chăm sóc.</li>
+    <li>Mới <mark>69%</mark> người cao tuổi được khám định kỳ và <mark>80%</mark> được lập hồ sơ quản lý sức khỏe, trong khi mục tiêu năm 2030 là <mark>ít nhất 90%</mark>: địa phương đang cần công cụ để đạt chỉ tiêu.</li>
   </ul>
-  <h3>Năm gói bán của dòng mới, xếp theo thứ tự làm</h3>
+  <h3>Năm gói bán của dòng mới, <mark class="do">xếp theo thứ tự làm</mark></h3>
   <div class="tbl"><table>
     <tr><th>Gói</th><th>Nội dung</th><th>Nền</th><th>Ai trả tiền</th><th>Làm ở đâu trước</th></tr>
     <tr><td><b>1. Người cao tuổi tại trạm</b></td><td>Lập danh sách, khám định kỳ hằng năm, phân nhóm nguy cơ, quản lý bệnh mạn tính, đẩy dữ liệu lên VNeID</td><td>HMIS, HSSK</td><td>Ngân sách địa phương, qua Sở Y tế</td><td>An Giang, Thái Nguyên</td></tr>
@@ -314,22 +321,22 @@ a{color:var(--accent)}
     <tr><td><b>4. Cơ sở chăm sóc</b></td><td>Hồ sơ người được chăm sóc, lịch điều dưỡng, thuốc, thu phí, báo cáo cho người nhà</td><td>Home &amp; Clinic</td><td>Cơ sở dưỡng lão, bán trú</td><td>TP HCM</td></tr>
     <tr><td><b>5. Chăm sóc tại nhà có kết nối</b></td><td>Máy đo và nút gọi khẩn cấp có kết nối; cảnh báo về trạm và người nhà; AI gọi điện thăm hỏi định kỳ</td><td>Phần dùng chung; hạ tầng viễn thông, tổng đài của Tập đoàn</td><td>Đô thị: con cái trả thuê bao. Nông thôn: ngân sách mua cho hộ neo đơn</td><td>TP HCM, Hà Nội, Đà Nẵng</td></tr>
   </table></div>
-  <p>Gói 1 và 2 chắc nhất vì có người trả tiền rõ. Gói 3 đi theo đợt chuyển đổi HIS 4.0. Gói 4 có thị trường nhỏ (cả nước khoảng 220 cơ sở) nhưng cần có để dòng sản phẩm đủ chuỗi. Gói 5 cần khảo sát giá trước.</p>
+  <p><mark class="do">Làm gói 1 và 2 trước</mark> vì có người trả tiền rõ. Gói 3 đi theo đợt chuyển đổi HIS 4.0. Gói 4 có thị trường nhỏ (cả nước <mark>khoảng 220 cơ sở</mark>) nhưng cần có để dòng sản phẩm đủ chuỗi. Gói 5 <mark class="do">phải khảo sát giá trước</mark>.</p>
   <h3>Phân công đề xuất</h3>
   <div class="tbl"><table>
     <tr><th>Đơn vị</th><th>Việc</th></tr>
-    <tr><td>Chủ dòng SPDV mới (TT DMS cử)</td><td>Chịu trách nhiệm cả dòng: phạm vi, gói bán, giá, chỉ tiêu; lập hồ sơ đề xuất SPDV</td></tr>
-    <tr><td>Line Y tế dự phòng (TT DMS)</td><td>Gói 1 và 4: phần người cao tuổi trên HMIS, HSSK; phần cơ sở chăm sóc trên Home &amp; Clinic</td></tr>
-    <tr><td>Line Khám chữa bệnh (TT DMS)</td><td>Gói 3: phần lão khoa trên HIS, EMR; kết nối ra viện về trạm</td></tr>
-    <tr><td>Nhóm HOC (TT DMS)</td><td>Gói 2: bộ chỉ số và bảng điều hành người cao tuổi cấp tỉnh</td></tr>
-    <tr><td>Team TMH (TT DMS)</td><td>Gói 5: AI gọi thăm hỏi, AI sàng lọc, kết nối thiết bị, đưa lên HUB AI Y tế</td></tr>
-    <tr><td>Quản trị kinh doanh, kênh (TT DMS, CLO)</td><td>Làm việc với VNPT 5 địa phương; gói giá; chọn đối tác thiết bị</td></tr>
+    <tr><td><mark class="do">Chủ dòng SPDV mới (TT DMS cử)</mark></td><td>Chịu trách nhiệm cả dòng: phạm vi, gói bán, giá, chỉ tiêu; <mark class="do">lập hồ sơ đề xuất SPDV trong tháng 12/2026</mark></td></tr>
+    <tr><td>Line Y tế dự phòng (TT DMS)</td><td><mark class="do">Gói 1 và 4</mark>: phần người cao tuổi trên HMIS, HSSK (<mark>quý I/2027</mark>, chạy tại An Giang); phần cơ sở chăm sóc trên Home &amp; Clinic (<mark>năm 2028</mark>)</td></tr>
+    <tr><td>Line Khám chữa bệnh (TT DMS)</td><td><mark class="do">Gói 3</mark>: phần lão khoa trên HIS, EMR; kết nối ra viện về trạm (<mark>quý II/2027</mark>, một bệnh viện)</td></tr>
+    <tr><td>Nhóm HOC (TT DMS)</td><td><mark class="do">Gói 2</mark>: bộ chỉ số và bảng điều hành người cao tuổi cấp tỉnh (<mark>quý I/2027</mark>)</td></tr>
+    <tr><td>Team TMH (TT DMS)</td><td><mark class="do">Gói 5</mark>: AI gọi thăm hỏi, AI sàng lọc, kết nối thiết bị, đưa lên HUB AI Y tế (<mark>thử quý II/2027</mark>, một phường và một xã)</td></tr>
+    <tr><td>Quản trị kinh doanh, kênh (TT DMS, CLO)</td><td><mark class="do">Làm việc với VNPT 5 địa phương trong tháng 12/2026</mark>; gói giá; <mark class="do">chọn một đối tác thiết bị trong quý I/2027</mark></td></tr>
     <tr><td>Ban CLSP</td><td>Theo dõi Đề án kinh tế bạc và Luật Người cao tuổi sửa đổi; khảo sát mức giá gia đình chấp nhận; thẩm định hồ sơ đề xuất</td></tr>
     <tr><td>VNPT tỉnh, thành phố</td><td>Đầu mối với Sở Y tế, UBND; cung cấp số liệu người cao tuổi; triển khai, hỗ trợ tại chỗ</td></tr>
   </table></div>
   <h3>Phần cứng: không tự làm</h3>
   <ul>
-    <li>Mua thiết bị đo và nút gọi khẩn cấp từ đối tác, ưu tiên loại đã được phép lưu hành tại Việt Nam.</li>
+    <li><mark class="do">Mua thiết bị đo và nút gọi khẩn cấp từ đối tác</mark>, ưu tiên loại đã được phép lưu hành tại Việt Nam.</li>
     <li>VNPT làm chủ kết nối, nền tảng thu dữ liệu, trung tâm tiếp nhận cảnh báo và việc đưa dữ liệu vào hồ sơ sức khỏe.</li>
     <li>Bán theo gói thuê bao gồm thiết bị, đường truyền và dịch vụ.</li>
   </ul>

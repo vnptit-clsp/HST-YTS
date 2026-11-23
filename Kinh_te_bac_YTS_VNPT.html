@@ -1,0 +1,533 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kinh tế bạc và Y tế số VNPT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Bố cục: thanh tab dính trên cùng, mỗi tab một đầu mục đọc từ trên xuống; bảng là hình thức chính */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#1c2530; --muted:#5b6775; --line:#d9dee5; --bar:#aab6c4; --track:#eceff3;
+  --accent:#0b6b74; --accent-soft:#e2f1f2; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1a212a; --fg:#e7ecf1; --muted:#9aa7b5; --line:#2e3945; --bar:#51606f; --track:#232c36;
+  --accent:#5cc3cc; --accent-soft:#16343a; --warn:#f0c26a; --warn-soft:#3a2f17; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1a212a; --fg:#e7ecf1; --muted:#9aa7b5; --line:#2e3945; --bar:#51606f; --track:#232c36;
+  --accent:#5cc3cc; --accent-soft:#16343a; --warn:#f0c26a; --warn-soft:#3a2f17; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 12px}
+header.top h1{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:700;text-wrap:balance}
+header.top p{margin:0;color:var(--muted);max-width:70ch}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.tabs button{font:inherit;font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 12px;border-radius:6px;cursor:pointer}
+nav.tabs button:hover{color:var(--fg)}
+nav.tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:22px 48px}
+section.tab{display:flex;flex-direction:column;gap:16px}
+h2{font-size:21px;margin:0;font-weight:700;text-wrap:balance}
+h3{font-size:16px;margin:10px 0 0;font-weight:600}
+p{margin:0;max-width:78ch}
+.lead{font-size:16px;font-weight:500}
+ul,ol{margin:0;padding-left:22px;max-width:78ch;display:flex;flex-direction:column;gap:6px}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{white-space:nowrap}
+.note{background:var(--warn-soft);color:var(--fg);border-left:3px solid var(--warn);padding:10px 14px;border-radius:4px;max-width:78ch;font-size:14px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.key div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.key b{display:block;font-size:22px;color:var(--accent);line-height:1.2}
+.key span{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+a{color:var(--accent)}
+.src{font-size:13px;color:var(--muted)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:600}
+.chart .cap{font-size:12.5px;color:var(--muted);margin:0}
+.charts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.brow{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;font-size:13.5px}
+.brow .lb{min-width:0;overflow-wrap:anywhere}
+.brow .tr{height:16px;background:var(--track);border-radius:3px;position:relative;min-width:40px}
+.brow .fl{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--bar);min-width:2px}
+.brow .fl.hl{background:var(--accent)}
+.brow .fl.b2{background:var(--accent)}
+.brow .mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn)}
+.brow .vl{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.brow.sub .lb{color:var(--muted);font-size:12.5px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.linewrap{overflow-x:auto}
+.linewrap svg{display:block;width:100%;min-width:520px;height:auto}
+</style>
+
+<header class="top"><div class="wrap">
+  <h1>Kinh tế bạc và cơ hội cho Y tế số VNPT</h1>
+  <p>Tài liệu tham mưu của Ban CLSP, lập ngày 23/11/2026. Số liệu thị trường lấy từ Statista; số liệu trong nước lấy từ Hội nghị đối thoại chính sách ngày 16/11/2026 và báo chí.</p>
+</div></header>
+
+<nav class="tabs" aria-label="Đầu mục"><div class="wrap" role="tablist">
+  <button role="tab" data-t="tong-quan">1. Tổng quan</button>
+  <button role="tab" data-t="phap-ly">2. Căn cứ pháp lý</button>
+  <button role="tab" data-t="thi-truong">3. Thị trường</button>
+  <button role="tab" data-t="quoc-te">4. Quốc tế</button>
+  <button role="tab" data-t="dia-phuong">5. Năm địa phương</button>
+  <button role="tab" data-t="dms">6. TT DMS làm gì</button>
+  <button role="tab" data-t="bo-y-te">7. Làm việc với Bộ Y tế</button>
+  <button role="tab" data-t="ke-hoach">8. Kế hoạch</button>
+  <button role="tab" data-t="rui-ro">9. Rủi ro, kiểm chứng, nguồn</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<section class="tab" id="tong-quan">
+  <h2>1. Tổng quan</h2>
+  <p class="lead">Kinh tế bạc là cơ hội thật cho Y tế số VNPT, nhưng tiền trước mắt nằm ở ngân sách địa phương cho chăm sóc tại trạm y tế và tại nhà, không nằm ở viện dưỡng lão.</p>
+  <div class="key">
+    <div><b>16,5 triệu</b><span>người từ 60 tuổi trở lên, khoảng 16% dân số</span></div>
+    <div><b>220 cơ sở</b><span>chăm sóc người cao tuổi cả nước, phục vụ khoảng 15.000 người</span></div>
+    <div><b>415,96 triệu USD</b><span>thị trường chăm sóc dài hạn Việt Nam năm 2026 (Statista)</span></div>
+    <div><b>5 địa phương</b><span>thí điểm, đánh giá và nhân rộng trong 2 năm</span></div>
+  </div>
+  <div class="charts2">
+    <div class="chart"><h4>Người cao tuổi được chăm sóc sức khỏe so với mục tiêu năm 2030</h4>
+      <div class="bars" data-max="100" data-unit="%" data-mark="90" data-items='[["Được khám sức khỏe định kỳ",69],["Được lập hồ sơ quản lý sức khỏe",80]]' data-hl="*"></div>
+      <p class="cap">Vạch dọc là mục tiêu 90% vào năm 2030 theo Quyết định 383/QĐ-TTg. Số thực hiện theo báo cáo Bộ Y tế, 7 tháng đầu năm 2026.</p></div>
+    <div class="chart"><h4>Số người cao tuổi (triệu người)</h4>
+      <div class="bars" data-unit=" triệu" data-items='[["Hiện nay",16.5],["Dự báo năm 2034",21]]' data-hl="Dự báo năm 2034"></div>
+      <p class="cap">Nguồn: Hội nghị đối thoại chính sách ngày 16/11/2026. Trong khi đó cả nước chỉ có khoảng 15.000 chỗ trong cơ sở chăm sóc.</p></div>
+  </div>
+  <h3>Mạch lập luận của tài liệu</h3>
+  <ol>
+    <li><b>Chủ trương đã có (mục 2):</b> Trung ương đưa kinh tế bạc thành nhiệm vụ, giao Bộ Y tế sửa Luật Người cao tuổi, chọn 5 địa phương làm điểm.</li>
+    <li><b>Thị trường còn nhỏ nhưng tăng nhanh (mục 3):</b> mỗi người dân Việt Nam mới chi 4,07 USD/năm cho chăm sóc dài hạn, Thái Lan là 20,60 USD.</li>
+    <li><b>Các nước đi trước chọn chăm sóc tại nhà, có công nghệ hỗ trợ (mục 4).</b></li>
+    <li><b>VNPT có sẵn chỗ đứng ở 5 địa phương (mục 5),</b> mạnh nhất ở An Giang và TP HCM.</li>
+    <li><b>TT DMS ra một dòng SPDV mới về chăm sóc người cao tuổi trên nền HIS, HMIS, Home &amp; Clinic (mục 6),</b> bám theo phân công của Bộ Y tế (mục 7) và kế hoạch ngắn hạn, trung hạn, dài hạn (mục 8).</li>
+  </ol>
+  <h3>Ba việc cần quyết ngay</h3>
+  <ul>
+    <li>Tháng 12/2026: làm việc với VNPT và Sở Y tế 5 địa phương để nội dung y tế số có tên trong kế hoạch thí điểm năm 2027.</li>
+    <li>Giao TT DMS lập hồ sơ đề xuất dòng SPDV mới về chăm sóc người cao tuổi, dựng trên nền HIS, HMIS, Home &amp; Clinic.</li>
+    <li>Chọn An Giang làm nơi làm mẫu quản lý sức khỏe người cao tuổi tại trạm y tế.</li>
+    <li>Không tự làm thiết bị; chọn đối tác thiết bị đo tại nhà và nút gọi khẩn cấp.</li>
+  </ul>
+</section>
+
+<section class="tab" id="phap-ly" hidden>
+  <h2>2. Căn cứ pháp lý</h2>
+  <p class="lead">Chủ trương cấp Trung ương đã rõ, nhưng văn bản riêng về kinh tế bạc (Đề án, Luật Người cao tuổi sửa đổi) chưa ban hành; hiện VNPT dựa được vào nhóm văn bản về người cao tuổi, khám chữa bệnh và dữ liệu.</p>
+
+  <h3>A. Chủ trương và nhiệm vụ nêu tại Hội nghị 16/11/2026</h3>
+  <div class="tbl"><table>
+    <tr><th>Văn bản, nhiệm vụ</th><th>Nội dung liên quan</th><th>Tình trạng</th></tr>
+    <tr><td>Nghị quyết số 19 của Hội nghị Trung ương 3 khóa XIV (7/2026)</td><td>Đặt vấn đề thích ứng già hóa dân số và phát triển kinh tế bạc trong mô hình phát triển mới</td><td><span class="tag">Đã có</span></td></tr>
+    <tr><td>Nghị quyết 72-NQ/TW của Bộ Chính trị</td><td>Phát triển hệ thống dịch vụ chăm sóc người cao tuổi; ưu tiên đất cho y tế, gồm dưỡng lão</td><td><span class="tag">Đã có</span></td></tr>
+    <tr><td>Luật Dân số năm 2025</td><td>Đặt yêu cầu thích ứng với già hóa dân số; cần văn bản hướng dẫn</td><td><span class="tag">Đã có</span></td></tr>
+    <tr><td>Đề án phát triển kinh tế bạc</td><td>Trình Bộ Chính trị quý I/2027. Nguồn ghi khác nhau về mốc: đến 2030 hoặc đến 2035, tầm nhìn 2045</td><td><span class="tag w">Đang soạn</span></td></tr>
+    <tr><td>Luật Người cao tuổi (sửa đổi)</td><td>Bộ Y tế trình cuối 2027 hoặc đầu 2028, phấn đấu ban hành quý II/2028</td><td><span class="tag w">Đang soạn</span></td></tr>
+    <tr><td>Thí điểm tại Hà Nội, Thái Nguyên, Đà Nẵng, TP HCM, An Giang</td><td>Đưa nhiệm vụ vào kế hoạch kinh tế - xã hội năm 2027; đánh giá, nhân rộng trong 2 năm</td><td><span class="tag">Đã chỉ đạo</span></td></tr>
+    <tr><td>Yêu cầu của Bộ Y tế với địa phương</td><td>Khám sàng lọc, khám định kỳ miễn phí ít nhất mỗi năm một lần cho người cao tuổi; cập nhật dữ liệu sức khỏe lên VNeID</td><td><span class="tag">Đã nêu</span></td></tr>
+    <tr><td>Quyền lợi BHYT</td><td>Người cao tuổi được BHYT chi trả 100% chi phí khám chữa bệnh trong phạm vi quyền lợi</td><td><span class="tag">Đang áp dụng</span></td></tr>
+  </table></div>
+  <p class="src">Nguồn: Chinhphu.vn và Sức khỏe & Đời sống ngày 16/11/2026 (đường dẫn ở mục 9). Đây là nội dung báo chí thuật lại, chưa phải văn bản gốc.</p>
+
+  <h3>B. Văn bản hiện hành về người cao tuổi</h3>
+  <div class="tbl"><table>
+    <tr><th>Văn bản</th><th>Nội dung liên quan</th><th>Mức kiểm chứng</th></tr>
+    <tr><td>Quyết định 383/QĐ-TTg ngày 21/02/2025: Chiến lược quốc gia về người cao tuổi đến năm 2035, tầm nhìn đến năm 2045</td><td>Đến 2030: ít nhất 90% người cao tuổi được chăm sóc sức khỏe ban đầu, khám định kỳ, lập hồ sơ theo dõi sức khỏe; ít nhất 50% tiếp cận, sử dụng được sản phẩm công nghệ thông tin. Đến 2035: 100% được lập hồ sơ theo dõi sức khỏe</td><td><span class="tag">Đã đọc một phần văn bản</span></td></tr>
+    <tr><td>Quyết định 2525/QĐ-BYT ngày 08/8/2025: Kế hoạch của Bộ Y tế thực hiện Chiến lược quốc gia về người cao tuổi</td><td>Phân công từng Cục, Trung tâm, Sở Y tế (chi tiết ở mục 7)</td><td><span class="tag">Đã đọc phần lớn, phụ lục chưa đọc hết</span></td></tr>
+    <tr><td>Chỉ thị 35 của Thủ tướng về công tác người cao tuổi thích ứng già hóa dân số, và kế hoạch triển khai của Bộ Y tế</td><td>Hướng dẫn mô hình chăm sóc ban ngày, chăm sóc tại nhà, cộng đồng; sửa Nghị định 103/2017 về cơ sở trợ giúp xã hội; kết nối cơ sở dữ liệu bảo trợ xã hội với cơ sở dữ liệu dân cư và y tế</td><td><span class="tag w">Theo báo PLO, chưa đọc văn bản gốc</span></td></tr>
+    <tr><td>Thông tư của Bộ Y tế năm 2026 hướng dẫn Chương trình mục tiêu quốc gia về chăm sóc sức khỏe, dân số và phát triển giai đoạn 2026-2035 (bản đọc được chưa có số, ngày)</td><td>Đầu tư tối thiểu 20 cơ sở chăm sóc người cao tuổi; chuyển đổi số, AI và cơ sở dữ liệu lĩnh vực chăm sóc xã hội; Nền tảng Trạm y tế xã</td><td><span class="tag">Đã đọc một phần</span></td></tr>
+    <tr><td>Luật Người cao tuổi năm 2009</td><td>Quyền được chăm sóc sức khỏe, khám định kỳ, ưu tiên khám chữa bệnh</td><td><span class="tag w">Cần đối chiếu số hiệu</span></td></tr>
+    <tr><td>Quyết định 1579/QĐ-TTg năm 2020: Chương trình chăm sóc sức khỏe người cao tuổi đến năm 2030</td><td>Chỉ tiêu khám sức khỏe định kỳ, lập hồ sơ theo dõi sức khỏe người cao tuổi</td><td><span class="tag w">Cần đối chiếu số hiệu</span></td></tr>
+    <tr><td>Luật Bảo hiểm xã hội năm 2024 và quy định về trợ cấp hưu trí xã hội</td><td>Người từ đủ 75 tuổi hưởng trợ cấp hưu trí xã hội và BHYT</td><td><span class="tag w">Cần đối chiếu số hiệu</span></td></tr>
+  </table></div>
+
+  <h3>C. Văn bản về y tế số và dữ liệu mà giải pháp phải tuân thủ</h3>
+  <div class="tbl"><table>
+    <tr><th>Văn bản</th><th>Ý nghĩa với giải pháp cho người cao tuổi</th></tr>
+    <tr><td>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Luật Dữ liệu số 60/2024/QH15; Nghị định 102/2025/NĐ-CP</td><td>Dữ liệu sức khỏe là dữ liệu nhạy cảm; thiết bị tại nhà và AI gọi thăm hỏi phải có sự đồng ý, lưu trong nước, khử nhận dạng khi phân tích</td></tr>
+    <tr><td>Thông tư 13/2025/TT-BYT về hồ sơ bệnh án điện tử</td><td>Trạm y tế, phòng khám phải có bệnh án điện tử; dữ liệu khám người cao tuổi đi theo chuẩn này</td></tr>
+    <tr><td>Quyết định 1132/QĐ-TTg ngày 24/6/2026 và định hướng Sổ sức khỏe điện tử trên VNeID</td><td>Dữ liệu sức khỏe người dân tập trung về nền tảng quốc gia; phần mềm của VNPT phải kết nối, không lưu riêng một nơi</td></tr>
+    <tr><td>Quyết định 1709/QĐ-BYT ngày 12/6/2026 (thuộc Chương trình mục tiêu quốc gia về chăm sóc sức khỏe, dân số và phát triển), có nội dung Nền tảng Trạm y tế xã</td><td>Bộ Y tế xây nền tảng trạm thống nhất; chức năng người cao tuổi của HMIS cần đi trước và kết nối được</td></tr>
+    <tr><td>Luật Trí tuệ nhân tạo số 134/2025/QH15 (số hiệu theo hồ sơ của TT DMS, chưa đối chiếu); quy định về trang thiết bị y tế</td><td>AI sàng lọc và thiết bị đo có thể phải đánh giá, cấp phép trước khi cung cấp</td></tr>
+  </table></div>
+  <div class="note">Mức kiểm chứng của nhóm C: số hiệu lấy từ các tài liệu Ban CLSP đã dùng (báo cáo nghiên cứu thị trường, KH SXKD của TT DMS, ghi chú phân tích trước đây), chưa mở lại văn bản gốc trong lần này. Các dòng ghi "Cần đối chiếu số hiệu" ở nhóm B tôi nêu theo hiểu biết chung. Trước khi đưa vào tờ trình cần đối chiếu lại số và ngày ban hành.</div>
+
+  <h3>D. Khoảng trống pháp lý ảnh hưởng đến kinh doanh</h3>
+  <ul>
+    <li>Chưa có bảo hiểm chăm sóc dài hạn; Hội nghị mới đề nghị nghiên cứu.</li>
+    <li>Chưa có danh mục, giá dịch vụ chăm sóc tại nhà được BHYT hoặc ngân sách chi trả.</li>
+    <li>Chưa có tiêu chuẩn cho cơ sở chăm sóc bán trú và thiết bị theo dõi tại nhà.</li>
+  </ul>
+</section>
+
+<section class="tab" id="thi-truong" hidden>
+  <h2>3. Thị trường</h2>
+  <p class="lead">Chăm sóc dài hạn ở Việt Nam năm 2026 ước 415,96 triệu USD, mới bằng 4,07 USD mỗi người dân, thấp hơn Thái Lan 5 lần và Nhật Bản 91 lần, nhưng tăng nhanh nhất trong nhóm so sánh.</p>
+  <h3>Người cao tuổi Việt Nam</h3>
+  <div class="tbl"><table>
+    <tr><th>Chỉ số</th><th>Số liệu</th></tr>
+    <tr><td>Người từ 60 tuổi trở lên</td><td>Gần 16,5 triệu, khoảng 16% dân số</td></tr>
+    <tr><td>Dự báo năm 2034</td><td>Gần 21 triệu người</td></tr>
+    <tr><td>Dự báo năm 2050</td><td>Có thể chiếm 25% dân số</td></tr>
+    <tr><td>Người cao tuổi còn lao động</td><td>Hơn 9 triệu</td></tr>
+    <tr><td>Tuổi thọ bình quân; số năm sống khỏe</td><td>Khoảng 74 tuổi; khoảng 65 năm</td></tr>
+    <tr><td>Người cao tuổi có BHYT</td><td>Khoảng 14,1 triệu (Sức khỏe & Đời sống, 11/2026); nguồn khác ghi gần 15,7 triệu (Báo Đầu tư, 8/2026)</td></tr>
+    <tr><td>Được khám sức khỏe định kỳ; được lập hồ sơ quản lý sức khỏe</td><td>Hơn 69%; 80% (báo cáo Bộ Y tế, 7 tháng đầu 2026). Mục tiêu năm 2030 là ít nhất 90%</td></tr>
+    <tr><td>Người có lương hưu hoặc trợ cấp hằng tháng</td><td>Khoảng 4,5 triệu; gần 42% người sau tuổi nghỉ hưu (2025)</td></tr>
+    <tr><td>Cơ sở chăm sóc người cao tuổi</td><td>Khoảng 220 cơ sở, phục vụ khoảng 15.000 người</td></tr>
+    <tr><td>Bệnh viện có chuyên khoa lão</td><td>Hơn 100</td></tr>
+    <tr><td>Tỷ lệ người từ 65 tuổi (Statista)</td><td>6,28% năm 2014; 9,05% năm 2024; dự báo khoảng 20,01% năm 2050</td></tr>
+  </table></div>
+  <div class="chart"><h4>Tỷ lệ người từ 65 tuổi trở lên trong dân số Việt Nam, 2014-2024 (%)</h4>
+    <div class="linewrap"><svg id="ln65" viewBox="0 0 640 230" role="img" aria-label="Tỷ lệ người từ 65 tuổi tăng từ 6,28% năm 2014 lên 9,05% năm 2024"></svg></div>
+    <p class="cap">Nguồn: Statista. Dự báo khoảng 20,01% vào năm 2050.</p></div>
+  <p>Khoảng 9 năm cuối đời sống không khỏe (74 trừ 65) và hơn một nửa người cao tuổi không có lương hưu: nhu cầu chăm sóc lớn nhưng khả năng tự trả tiền thấp. Vì vậy người trả tiền chính là ngân sách và con cái.</p>
+
+  <div class="charts2">
+    <div class="chart"><h4>Chi cho chăm sóc dài hạn tính trên mỗi người dân, năm 2026 (USD)</h4>
+      <div class="bars" data-unit=" USD" data-items='[["Nhật Bản",372.06],["Toàn cầu",127.28],["Trung Quốc",76.10],["Thái Lan",20.60],["Việt Nam",4.07]]' data-hl="Việt Nam"></div>
+      <p class="cap">Việt Nam thấp hơn Thái Lan 5 lần, thấp hơn Nhật Bản 91 lần.</p></div>
+    <div class="chart"><h4>Tăng trưởng bình quân mỗi năm, 2026-2031 (%)</h4>
+      <div class="bars" data-unit="%" data-items='[["Việt Nam",6.79],["Trung Quốc",5.94],["Toàn cầu",4.44],["Thái Lan",3.78],["Nhật Bản",3.49]]' data-hl="Việt Nam"></div>
+      <p class="cap">Việt Nam tăng nhanh nhất trong nhóm so sánh.</p></div>
+  </div>
+  <h3>Cơ sở chăm sóc dài hạn, năm 2026 (dự báo của Statista)</h3>
+  <div class="tbl"><table>
+    <tr><th>Quốc gia</th><th>Doanh thu 2026</th><th>Tăng bình quân 2026-2031</th><th>Doanh thu 2031</th><th>Mỗi người dân (USD)</th></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/healthcare-providers/long-term-care-providers/vietnam">Việt Nam</a></td><td class="num">415,96 triệu USD</td><td class="num">6,79%/năm</td><td class="num">577,69 triệu USD</td><td class="num">4,07</td></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/healthcare-providers/long-term-care-providers/thailand">Thái Lan</a></td><td class="num">1,48 tỷ USD</td><td class="num">3,78%/năm</td><td class="num">1,78 tỷ USD</td><td class="num">20,60</td></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/healthcare-providers/long-term-care-providers/china">Trung Quốc</a></td><td class="num">108,03 tỷ USD</td><td class="num">5,94%/năm</td><td class="num">144,15 tỷ USD</td><td class="num">76,10</td></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/healthcare-providers/long-term-care-providers/japan">Nhật Bản</a></td><td class="num">45,55 tỷ USD</td><td class="num">3,49%/năm</td><td class="num">54,08 tỷ USD</td><td class="num">372,06</td></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/healthcare-providers/long-term-care-providers/worldwide">Toàn cầu</a></td><td class="num">1,01 nghìn tỷ USD</td><td class="num">4,44%/năm</td><td class="num">1,25 nghìn tỷ USD</td><td class="num">127,28</td></tr>
+  </table></div>
+
+  <h3>Các thị trường liên quan tại Việt Nam, năm 2026</h3>
+  <div class="tbl"><table>
+    <tr><th>Thị trường</th><th>Doanh thu 2026</th><th>Tăng bình quân 2026-2031</th><th>Doanh thu 2031</th></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/healthcare-providers/vietnam">Cơ sở khám chữa bệnh</a></td><td class="num">15,38 tỷ USD</td><td class="num">7,03%/năm</td><td class="num">21,60 tỷ USD</td></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/digital-health/vietnam">Y tế số</a></td><td class="num">835,26 triệu USD</td><td class="num">9,16%/năm</td><td class="num">1,29 tỷ USD</td></tr>
+    <tr><td><a href="https://www.statista.com/outlook/hmo/digital-health/digital-treatment-care/digital-care-management/vietnam">Quản lý chăm sóc số</a></td><td class="num">185,40 triệu USD</td><td class="num">8,00%/năm</td><td class="num">272,47 triệu USD</td></tr>
+  </table></div>
+  <div class="chart"><h4>Ba thị trường gần với chăm sóc người cao tuổi tại Việt Nam: năm 2026 và năm 2031 (triệu USD)</h4>
+    <div class="lg"><span><i style="background:var(--bar)"></i>Năm 2026</span><span><i style="background:var(--accent)"></i>Năm 2031</span></div>
+    <div class="bars" data-unit=" triệu USD" data-items='[["Y tế số",835.26,1290],["Chăm sóc dài hạn",415.96,577.69],["Quản lý chăm sóc số",185.40,272.47]]'></div>
+    <p class="cap">Nguồn: dự báo của Statista, đọc ngày 23/11/2026.</p></div>
+  <p>Chăm sóc dài hạn mới bằng 2,7% doanh thu của các cơ sở khám chữa bệnh. Quản lý chăm sóc số có 11,63% dân số sử dụng năm 2026, dự báo 14,15% năm 2031, bình quân 15,60 USD mỗi người dùng.</p>
+  <div class="note">Statista không có số liệu riêng về kinh tế bạc của Việt Nam. Các số doanh thu là dự báo theo mô hình, không phải số thực đo. Phần VNPT nhắm tới là phần mềm, kết nối và thiết bị phục vụ dịch vụ chăm sóc; tài liệu này chưa có căn cứ để ước tỷ lệ đó.</div>
+</section>
+
+<section class="tab" id="quoc-te" hidden>
+  <h2>4. Xu hướng quốc tế</h2>
+  <p class="lead">Các nước châu Á già trước Việt Nam đều đi một hướng: chăm sóc tại nhà và cộng đồng là chính, công nghệ để theo dõi từ xa và giảm tải cho người chăm sóc, nhà nước là người trả tiền chủ yếu.</p>
+  <h3>Sáu bài học về dùng AI cho người cao tuổi sống tại nhà (Stanford FSI, 6/2026)</h3>
+  <div class="tbl"><table>
+    <tr><th>Bài học</th><th>Ví dụ</th><th>Ý nghĩa với VNPT</th></tr>
+    <tr><td>Phát hiện nguy cơ phải đi kèm can thiệp</td><td>Hàn Quốc dùng AI gọi điện thăm hỏi người sống một mình (CLOVA CareCall), tỷ lệ phản hồi 96%</td><td>Cảnh báo phải chuyển được tới trạm y tế có người xử lý</td></tr>
+    <tr><td>Làm cả chuỗi, không chỉ sàng lọc</td><td>Nông thôn Trung Quốc: AI đưa tỷ lệ sàng lọc võng mạc tiểu đường từ dưới 33% lên trên 85%, nhưng chỉ 21% người nguy cơ cao được điều trị tiếp</td><td>Sàng lọc phải nối với đặt lịch, chuyển tuyến, theo dõi</td></tr>
+    <tr><td>Dùng ứng dụng người ta đã quen</td><td>Thí điểm ở Trung Quốc chạy trên WeChat</td><td>Ưu tiên Zalo và phần mềm trạm đang dùng</td></tr>
+    <tr><td>Không để vùng khó khăn bị bỏ lại</td><td>Hàn Quốc: khoảng 38% cơ sở chăm sóc cộng đồng dùng AI, chênh lệch mạnh theo vùng</td><td>An Giang, Thái Nguyên cần gói khác Hà Nội, TP HCM</td></tr>
+    <tr><td>Công nghệ hỗ trợ, không thay người</td><td>Hàn Quốc triển khai 12.000 robot bạn đồng hành</td><td>Giữ vai trò nhân viên y tế, Hội Người cao tuổi</td></tr>
+    <tr><td>Đo bằng kết quả thật</td><td>Giảm nhập viện, giảm tử vong</td><td>Thí điểm phải có chỉ số sức khỏe để địa phương báo cáo</td></tr>
+  </table></div>
+  <h3>Mô hình của từng nước</h3>
+  <div class="tbl"><table>
+    <tr><th>Nước</th><th>Ai trả tiền</th><th>Điểm đáng học</th></tr>
+    <tr><td>Nhật Bản</td><td>Bảo hiểm chăm sóc dài hạn bắt buộc từ năm 2000</td><td>Cơ sở dữ liệu chăm sóc quốc gia: cơ sở nộp dữ liệu thì được thanh toán thêm; trợ cấp robot và cảm biến</td></tr>
+    <tr><td>Hàn Quốc</td><td>Bảo hiểm chăm sóc dài hạn từ năm 2008, ngân sách địa phương</td><td>Chính quyền địa phương mua dịch vụ AI gọi thăm hỏi cho người sống một mình</td></tr>
+    <tr><td>Trung Quốc</td><td>Ngân sách nhà nước, thí điểm bảo hiểm chăm sóc dài hạn ở một số thành phố</td><td>Phần lớn người cao tuổi ở nhà, một phần nhỏ ở cộng đồng và cơ sở; nền tảng dưỡng lão thông minh cấp quận</td></tr>
+    <tr><td>Singapore</td><td>Ngân sách nhà nước, bảo hiểm CareShield Life</td><td>Gắn mỗi người dân với một bác sĩ gia đình; trung tâm sinh hoạt người cao tuổi tại khu dân cư</td></tr>
+  </table></div>
+  <div class="note">Bảng mô hình từng nước viết theo hiểu biết chung, chưa đối chiếu nguồn trong lần tra cứu này.</div>
+  <h3>Phần cứng và phần mềm đang được dùng</h3>
+  <div class="tbl"><table>
+    <tr><th>Nhóm</th><th>Phần cứng</th><th>Phần mềm</th></tr>
+    <tr><td>Theo dõi sức khỏe tại nhà</td><td>Máy đo huyết áp, đường huyết, SpO2 có kết nối; đồng hồ đeo tay</td><td>Hồ sơ sức khỏe, quản lý bệnh mạn tính, cảnh báo cho người nhà và trạm y tế</td></tr>
+    <tr><td>An toàn trong nhà</td><td>Nút gọi khẩn cấp, cảm biến té ngã, camera, cảm biến cửa và giường</td><td>Trung tâm tiếp nhận cảnh báo, điều phối cấp cứu</td></tr>
+    <tr><td>Giao tiếp, chống cô đơn</td><td>Loa thông minh, robot bạn đồng hành</td><td>AI gọi điện thăm hỏi, trợ lý giọng nói</td></tr>
+    <tr><td>Cơ sở chăm sóc</td><td>Giường có cảm biến, thiết bị hỗ trợ nâng đỡ</td><td>Phần mềm quản lý cơ sở, hồ sơ chăm sóc, lịch điều dưỡng</td></tr>
+    <tr><td>Khám chữa bệnh</td><td>Thiết bị khám từ xa tại trạm</td><td>Khám từ xa, đơn thuốc điện tử, giao thuốc, AI sàng lọc</td></tr>
+  </table></div>
+  <p>Điểm chung: thiết bị là hàng mua sẵn; giá trị nằm ở nền tảng thu dữ liệu, trung tâm tiếp nhận cảnh báo và kết nối với hệ thống y tế.</p>
+</section>
+
+<section class="tab" id="dia-phuong" hidden>
+  <h2>5. Năm địa phương thí điểm</h2>
+  <p class="lead">VNPT có nền khách hàng y tế mạnh nhất ở An Giang và TP HCM, hai nơi nên làm trước; Hà Nội có thị trường lớn nhưng VNPT đang thiếu đầu mối.</p>
+  <div class="tbl"><table>
+    <tr><th>Địa phương</th><th>Kinh tế, xã hội</th><th>Người cao tuổi và chăm sóc</th><th>Vị thế y tế số VNPT (dự thảo phân bổ 2027)</th><th>Hướng tiếp cận</th></tr>
+    <tr><td><b>An Giang</b></td><td>Đồng bằng sông Cửu Long, nông thôn là chính; đã hợp nhất với Kiên Giang</td><td>Chưa có số liệu</td><td>16,26 tỷ đồng, lớn nhất 34 tỉnh; làn Ưu tiên; trọng điểm cả khám chữa bệnh và y tế dự phòng</td><td>Làm mẫu trạm y tế quản lý người cao tuổi tại nhà</td></tr>
+    <tr><td><b>TP HCM</b></td><td>Đô thị lớn nhất; đã hợp nhất với Bình Dương, Bà Rịa - Vũng Tàu</td><td>Hơn 1,57 triệu người từ 60 tuổi; 27 trung tâm bảo trợ chăm sóc trên 1.500 người (2025); có Đề án chăm sóc sức khỏe người cao tuổi 2026-2030; khuyến khích chăm sóc bán trú</td><td>12,21 tỷ đồng; làn Ưu tiên; trọng điểm cả hai mảng</td><td>Phần mềm cho cơ sở dưỡng lão, bán trú tư nhân; dịch vụ tại nhà trả phí</td></tr>
+    <tr><td><b>Đà Nẵng</b></td><td>Đô thị du lịch, nghỉ dưỡng; đã hợp nhất với Quảng Nam</td><td>Chưa có số liệu</td><td>3,39 tỷ đồng; làn Phát triển; trọng điểm cả hai mảng</td><td>Gắn với du lịch nghỉ dưỡng, chăm sóc sức khỏe</td></tr>
+    <tr><td><b>Hà Nội</b></td><td>Thủ đô, nhiều bệnh viện tuyến cuối</td><td>Chưa có số liệu; có cơ sở chăm sóc ban ngày tại phường Cửa Nam (10/2026)</td><td>3,78 tỷ đồng; làn Phát triển; KH SXKD ghi rủi ro thiếu đầu mối tỉnh</td><td>Cần có đầu mối trước; đi cùng mô hình chăm sóc ban ngày cấp phường</td></tr>
+    <tr><td><b>Thái Nguyên</b></td><td>Trung du miền núi có công nghiệp; đã hợp nhất với Bắc Kạn</td><td>Chưa có số liệu</td><td>2,66 tỷ đồng; làn Duy trì; đang thử nghiệm VNPT HIS 4.0</td><td>Làm mẫu cho vùng núi: khám từ xa, theo dõi qua trạm y tế</td></tr>
+  </table></div>
+  <div class="chart"><h4>Mức phân bổ y tế số dự thảo năm 2027 của VNPT tại 5 địa phương thí điểm (tỷ đồng)</h4>
+    <div class="bars" data-unit=" tỷ đồng" data-items='[["An Giang",16.26],["TP HCM",12.21],["Hà Nội",3.78],["Đà Nẵng",3.39],["Thái Nguyên",2.66]]' data-hl="An Giang"></div>
+    <p class="cap">An Giang và TP HCM chiếm khoảng 74% tổng của 5 địa phương (28,47 trên 38,30 tỷ đồng).</p></div>
+  <p class="src">Số VNPT theo dự thảo phân bổ ngày 04/11/2026 trong KH SXKD 2027 V5.4 của TT DMS, là số định hướng, chưa phải chỉ tiêu đã giao. Cột kinh tế, xã hội viết theo hiểu biết chung.</p>
+  <h3>Hai nhóm địa phương, hai bài toán</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>Hà Nội, TP HCM, Đà Nẵng</th><th>An Giang, Thái Nguyên</th></tr>
+    <tr><td>Người cao tuổi</td><td>Đô thị, có lương hưu hoặc con cái đủ khả năng trả</td><td>Nông thôn, miền núi, thu nhập thấp, con cái đi làm xa</td></tr>
+    <tr><td>Người trả tiền</td><td>Gia đình, cơ sở dưỡng lão tư nhân, một phần ngân sách</td><td>Ngân sách địa phương qua Sở Y tế</td></tr>
+    <tr><td>Gói phù hợp</td><td>Chăm sóc tại nhà có kết nối; phần mềm cho cơ sở chăm sóc</td><td>Quản lý sức khỏe người cao tuổi tại trạm; AI gọi thăm hỏi</td></tr>
+    <tr><td>Phần cứng</td><td>Thiết bị đo, nút gọi khẩn cấp, camera theo gói thuê bao</td><td>Thiết bị đo đặt tại trạm và cho cộng tác viên; điện thoại thường</td></tr>
+  </table></div>
+  <div class="note">Việc cần làm ngay: đề nghị VNPT năm địa phương cung cấp số người cao tuổi, số cơ sở chăm sóc và kế hoạch thí điểm của UBND tỉnh. Bốn địa phương chưa có số liệu công khai trong lần tra cứu này.</div>
+</section>
+
+<section class="tab" id="dms" hidden>
+  <h2>6. TT DMS làm gì</h2>
+  <p class="lead">TT DMS ra một dòng SPDV mới về chăm sóc sức khỏe người cao tuổi, dựng trên nền ba sản phẩm đang chạy là HIS, HMIS và Home &amp; Clinic, cộng thiết bị của đối tác và AI gọi thăm hỏi. Dòng mới có tên, gói bán, giá và chỉ tiêu riêng, nhưng không viết lại phần lõi.</p>
+  <h3>Dòng SPDV mới gồm những gì</h3>
+  <div class="tbl"><table>
+    <tr><th>Nền</th><th>Nơi dùng</th><th>Phần bổ sung cho người cao tuổi</th><th>Khách hàng</th></tr>
+    <tr><td><b>HMIS</b> (kèm HSSK)</td><td>Trạm y tế, trung tâm y tế</td><td>Danh sách người cao tuổi theo địa bàn; khám định kỳ hằng năm; phân nhóm nguy cơ; quản lý bệnh mạn tính; thăm khám tại nhà; đẩy dữ liệu lên VNeID</td><td>Sở Y tế, UBND tỉnh</td></tr>
+    <tr><td><b>HIS</b> (kèm EMR)</td><td>Bệnh viện, khoa lão</td><td>Hồ sơ lão khoa; đánh giá tổng hợp khi nhập viện; kế hoạch ra viện và chuyển về trạm theo dõi; nhắc tái khám, nhắc thuốc</td><td>Bệnh viện có chuyên khoa lão (cả nước hơn 100)</td></tr>
+    <tr><td><b>Home &amp; Clinic</b></td><td>Cơ sở dưỡng lão, cơ sở bán trú, dịch vụ chăm sóc tại nhà</td><td>Hồ sơ người được chăm sóc; lịch điều dưỡng; thuốc; thu phí; báo cáo cho người nhà</td><td>Cơ sở chăm sóc tư nhân và công lập</td></tr>
+    <tr><td><b>Phần dùng chung</b></td><td>Cả ba nơi trên và hộ gia đình</td><td>Bảng điều hành cấp tỉnh trên HOC; kết nối thiết bị đo và nút gọi khẩn cấp; AI gọi thăm hỏi qua HUB AI Y tế; một hồ sơ sức khỏe đi theo người cao tuổi giữa trạm, bệnh viện và cơ sở chăm sóc</td><td>Địa phương, gia đình</td></tr>
+  </table></div>
+  <p>Điểm khác biệt của dòng mới là nối được ba nơi chăm sóc bằng một hồ sơ: bệnh viện cho ra viện, trạm y tế theo dõi tại nhà, cơ sở chăm sóc tiếp nhận khi cần. Đối thủ chỉ có HIS hoặc chỉ có ứng dụng người dân sẽ khó làm được điều này.</p>
+  <div class="note">Tên dòng SPDV chưa đặt; tài liệu này tạm gọi là "dòng SPDV chăm sóc người cao tuổi". Việc lập dòng mới cần đi theo quy trình đề xuất SPDV của Công ty (Phiếu đề xuất, Project Charter, Chiến lược, P&amp;L) và Ban CLSP thẩm định.</div>
+  <h3>Vì sao TT DMS nên làm</h3>
+  <ul>
+    <li>HMIS và HSSK chiếm 93% doanh thu Line Y tế dự phòng và đang chịu rủi ro từ Nền tảng Trạm Y tế xã của Bộ Y tế. Chăm sóc người cao tuổi cho hai sản phẩm này một việc mới.</li>
+    <li>Khám định kỳ miễn phí hằng năm và cập nhật dữ liệu lên VNeID là việc địa phương có ngân sách để làm.</li>
+    <li>VNPT có phần mềm ở 5.417 trạm y tế, tức đã có mặt ở nơi người cao tuổi được chăm sóc.</li>
+  </ul>
+  <h3>Năm gói bán của dòng mới, xếp theo thứ tự làm</h3>
+  <div class="tbl"><table>
+    <tr><th>Gói</th><th>Nội dung</th><th>Nền</th><th>Ai trả tiền</th><th>Làm ở đâu trước</th></tr>
+    <tr><td><b>1. Người cao tuổi tại trạm</b></td><td>Lập danh sách, khám định kỳ hằng năm, phân nhóm nguy cơ, quản lý bệnh mạn tính, đẩy dữ liệu lên VNeID</td><td>HMIS, HSSK</td><td>Ngân sách địa phương, qua Sở Y tế</td><td>An Giang, Thái Nguyên</td></tr>
+    <tr><td><b>2. Bảng điều hành người cao tuổi cấp tỉnh</b></td><td>Số người cao tuổi theo xã, tỷ lệ được khám, bệnh mạn tính, người sống một mình, cơ sở chăm sóc</td><td>HOC</td><td>Ngân sách địa phương</td><td>Cả năm địa phương</td></tr>
+    <tr><td><b>3. Lão khoa tại bệnh viện</b></td><td>Hồ sơ lão khoa, đánh giá tổng hợp, kế hoạch ra viện, chuyển về trạm theo dõi, nhắc tái khám</td><td>HIS, EMR</td><td>Bệnh viện, bán kèm hợp đồng HIS 4.0</td><td>Bệnh viện có khoa lão tại TP HCM, Hà Nội</td></tr>
+    <tr><td><b>4. Cơ sở chăm sóc</b></td><td>Hồ sơ người được chăm sóc, lịch điều dưỡng, thuốc, thu phí, báo cáo cho người nhà</td><td>Home &amp; Clinic</td><td>Cơ sở dưỡng lão, bán trú</td><td>TP HCM</td></tr>
+    <tr><td><b>5. Chăm sóc tại nhà có kết nối</b></td><td>Máy đo và nút gọi khẩn cấp có kết nối; cảnh báo về trạm và người nhà; AI gọi điện thăm hỏi định kỳ</td><td>Phần dùng chung; hạ tầng viễn thông, tổng đài của Tập đoàn</td><td>Đô thị: con cái trả thuê bao. Nông thôn: ngân sách mua cho hộ neo đơn</td><td>TP HCM, Hà Nội, Đà Nẵng</td></tr>
+  </table></div>
+  <p>Gói 1 và 2 chắc nhất vì có người trả tiền rõ. Gói 3 đi theo đợt chuyển đổi HIS 4.0. Gói 4 có thị trường nhỏ (cả nước khoảng 220 cơ sở) nhưng cần có để dòng sản phẩm đủ chuỗi. Gói 5 cần khảo sát giá trước.</p>
+  <h3>Phân công đề xuất</h3>
+  <div class="tbl"><table>
+    <tr><th>Đơn vị</th><th>Việc</th></tr>
+    <tr><td>Chủ dòng SPDV mới (TT DMS cử)</td><td>Chịu trách nhiệm cả dòng: phạm vi, gói bán, giá, chỉ tiêu; lập hồ sơ đề xuất SPDV</td></tr>
+    <tr><td>Line Y tế dự phòng (TT DMS)</td><td>Gói 1 và 4: phần người cao tuổi trên HMIS, HSSK; phần cơ sở chăm sóc trên Home &amp; Clinic</td></tr>
+    <tr><td>Line Khám chữa bệnh (TT DMS)</td><td>Gói 3: phần lão khoa trên HIS, EMR; kết nối ra viện về trạm</td></tr>
+    <tr><td>Nhóm HOC (TT DMS)</td><td>Gói 2: bộ chỉ số và bảng điều hành người cao tuổi cấp tỉnh</td></tr>
+    <tr><td>Team TMH (TT DMS)</td><td>Gói 5: AI gọi thăm hỏi, AI sàng lọc, kết nối thiết bị, đưa lên HUB AI Y tế</td></tr>
+    <tr><td>Quản trị kinh doanh, kênh (TT DMS, CLO)</td><td>Làm việc với VNPT 5 địa phương; gói giá; chọn đối tác thiết bị</td></tr>
+    <tr><td>Ban CLSP</td><td>Theo dõi Đề án kinh tế bạc và Luật Người cao tuổi sửa đổi; khảo sát mức giá gia đình chấp nhận; thẩm định hồ sơ đề xuất</td></tr>
+    <tr><td>VNPT tỉnh, thành phố</td><td>Đầu mối với Sở Y tế, UBND; cung cấp số liệu người cao tuổi; triển khai, hỗ trợ tại chỗ</td></tr>
+  </table></div>
+  <h3>Phần cứng: không tự làm</h3>
+  <ul>
+    <li>Mua thiết bị đo và nút gọi khẩn cấp từ đối tác, ưu tiên loại đã được phép lưu hành tại Việt Nam.</li>
+    <li>VNPT làm chủ kết nối, nền tảng thu dữ liệu, trung tâm tiếp nhận cảnh báo và việc đưa dữ liệu vào hồ sơ sức khỏe.</li>
+    <li>Bán theo gói thuê bao gồm thiết bị, đường truyền và dịch vụ.</li>
+  </ul>
+  <div class="note">Phân công trên là đề xuất của Ban CLSP, chưa trao đổi với TT DMS và chưa tính nguồn lực. HUB AI Y tế liên quan ở chỗ: AI gọi thăm hỏi và AI sàng lọc có người mua là chính quyền, có thể là khách trả tiền sớm của Hub.</div>
+</section>
+
+<section class="tab" id="bo-y-te" hidden>
+  <h2>7. Làm việc với Bộ Y tế</h2>
+  <p class="lead">Bộ Y tế đã phân công rõ: Trung tâm Thông tin y tế Quốc gia chủ trì hệ thống thông tin và cơ sở dữ liệu thống nhất về người cao tuổi; Cục Quản lý Khám, chữa bệnh chủ trì khám định kỳ và sổ quản lý sức khỏe tại tuyến xã. Đây là hai đầu mối VNPT cần bám trước, vì cả hai việc đều chạy trên phần mềm trạm y tế.</p>
+
+  <h3>Bộ Y tế giao gì, cho ai (Quyết định 2525/QĐ-BYT ngày 08/8/2025)</h3>
+  <div class="tbl"><table>
+    <tr><th>Đơn vị</th><th>Việc được giao</th><th>Thời gian</th><th>VNPT bám vào bằng gì</th></tr>
+    <tr><td><b>Trung tâm Thông tin y tế Quốc gia</b></td><td>Chủ trì xây dựng hệ thống thông tin và cơ sở dữ liệu thống nhất về người cao tuổi (phối hợp Cục Bảo trợ xã hội, Cục Khoa học công nghệ và Đào tạo, Vụ Kế hoạch - Tài chính, Sở Y tế); chủ trì ứng dụng công nghệ giúp người cao tuổi nhận cảnh báo sớm dịch bệnh, thiên tai</td><td>Hằng năm; 2025-2030</td><td>Dữ liệu người cao tuổi từ 5.417 trạm dùng HMIS; đề xuất chuẩn kết nối và thí điểm kết nối tại 5 địa phương; AI gọi thăm hỏi cho phần cảnh báo sớm</td></tr>
+    <tr><td><b>Cục Quản lý Khám, chữa bệnh</b></td><td>Chủ trì khám sức khỏe định kỳ, lập sổ quản lý sức khỏe người cao tuổi tại tuyến xã (ưu tiên từ 80 tuổi, mở rộng từ 65 tuổi); khoa lão khoa</td><td>Hằng năm</td><td>Gói 1 (người cao tuổi tại trạm trên HMIS) làm sổ quản lý dạng điện tử; gói 3 (lão khoa trên HIS)</td></tr>
+    <tr><td><b>Cục Bảo trợ xã hội</b></td><td>Đầu mối tổng hợp báo cáo Bộ; chủ trì luật, chính sách, hệ thống chỉ số giám sát; đánh giá năm 2030, tổng kết năm 2035. Trong Chương trình mục tiêu quốc gia: chủ trì chuyển đổi số, AI và cơ sở dữ liệu lĩnh vực chăm sóc xã hội</td><td>Hằng năm</td><td>Gói 2 (bảng điều hành, bộ chỉ số); gói 4 (cơ sở chăm sóc trên Home &amp; Clinic); góp ý Luật Người cao tuổi sửa đổi</td></tr>
+    <tr><td><b>Cục Dân số</b></td><td>Chủ trì chăm sóc sức khỏe người cao tuổi tại cộng đồng; cùng Cục Bảo trợ xã hội và Sở Y tế xây mạng lưới nhân viên chăm sóc tại nhà và cộng đồng</td><td>Hằng năm</td><td>Chức năng thăm khám tại nhà trên HMIS; gói 5 (chăm sóc tại nhà có kết nối)</td></tr>
+    <tr><td><b>Cục Khoa học công nghệ và Đào tạo</b></td><td>Chủ trì chương trình đào tạo nhân lực trợ giúp người cao tuổi</td><td>2026-2030</td><td>Tài liệu, lớp hướng dẫn dùng phần mềm cho người chăm sóc</td></tr>
+    <tr><td><b>Sở Y tế các tỉnh</b></td><td>Chủ trì chăm sóc người cao tuổi độc thân tại cộng đồng, chăm sóc dài hạn, bán trú, nhà dưỡng lão; bố trí ngân sách hằng năm</td><td>Hằng năm</td><td>Đây là nơi ký hợp đồng; đi qua VNPT tỉnh, thành phố</td></tr>
+    <tr><td><b>Viện Chiến lược và Chính sách y tế</b></td><td>Khảo sát việc thực hiện Chiến lược năm 2030 và 2035</td><td>2030, 2035</td><td>Cung cấp số liệu từ địa bàn VNPT triển khai</td></tr>
+  </table></div>
+  <p class="src">Nguồn: Quyết định 2525/QĐ-BYT đọc qua thuvienphapluat.vn, phần phụ lục chưa đọc hết. Cột "VNPT bám vào bằng gì" là đề xuất của Ban CLSP.</p>
+
+  <h3>Việc giao cho bộ khác nhưng ảnh hưởng trực tiếp</h3>
+  <div class="tbl"><table>
+    <tr><th>Cơ quan</th><th>Việc</th><th>Thời hạn</th><th>Ý nghĩa với VNPT</th></tr>
+    <tr><td>Bộ Công an (phối hợp Hội Người cao tuổi)</td><td>Hoàn thiện cơ sở dữ liệu quốc gia về người cao tuổi</td><td>Tháng 11/2026</td><td>Cơ sở dữ liệu của ngành y tế phải kết nối với cơ sở dữ liệu này và VNeID; phần mềm VNPT đi theo chuẩn đó</td></tr>
+    <tr><td>Bộ Y tế</td><td>Củng cố hệ thống lão khoa, phục hồi chức năng, chăm sóc dài hạn; hoàn thiện hồ sơ sức khỏe điện tử</td><td>Chưa nêu</td><td>Cơ hội cho gói 3 và HSSK</td></tr>
+    <tr><td>Cơ quan chức năng (theo kế hoạch thực hiện Chỉ thị 35)</td><td>Kết nối cơ sở dữ liệu đối tượng bảo trợ xã hội với Cơ sở dữ liệu quốc gia về dân cư và Cơ sở dữ liệu Y tế quốc gia</td><td>Tháng 12/2026</td><td>Xác định người cao tuổi neo đơn, hưởng trợ cấp để đưa vào danh sách quản lý tại trạm</td></tr>
+    <tr><td>Bộ Y tế</td><td>Trình Nghị định sửa Nghị định 103/2017 về cơ sở trợ giúp xã hội; hướng dẫn mô hình chăm sóc ban ngày</td><td>Tháng 10/2026 (chưa rõ tiến độ)</td><td>Tiêu chuẩn cho cơ sở chăm sóc, căn cứ để làm gói 4</td></tr>
+    <tr><td>Ban Chính sách, chiến lược Trung ương</td><td>Chủ trì Đề án phát triển kinh tế bạc</td><td>Trình quý I/2027</td><td>Theo dõi để biết nhiệm vụ về công nghệ, dữ liệu giao cho ai</td></tr>
+  </table></div>
+  <div class="note">Hai văn bản nói về cơ sở dữ liệu người cao tuổi theo hai cách: Quyết định 2525/QĐ-BYT (8/2025) giao Trung tâm Thông tin y tế Quốc gia chủ trì trong ngành y tế; Hội nghị tháng 8/2026 giao Bộ Công an chủ trì cơ sở dữ liệu quốc gia. Cần hỏi trực tiếp Trung tâm xem hai việc này phân vai thế nào trước khi đề xuất kết nối.</div>
+
+  <h3>Cách bám vào Bộ: đi hai chiều cùng lúc</h3>
+  <div class="tbl"><table>
+    <tr><th>Chiều</th><th>Làm gì</th><th>Ai làm</th></tr>
+    <tr><td><b>Từ trên xuống</b></td><td>Văn bản cấp Tập đoàn hoặc Công ty đề nghị làm việc với Trung tâm Thông tin y tế Quốc gia về kết nối dữ liệu người cao tuổi từ HMIS, HSSK lên cơ sở dữ liệu của Bộ; đề nghị VNPT tham gia thí điểm tại 5 địa phương</td><td>Ban CLSP soạn, lãnh đạo Công ty ký; TT DMS chuẩn bị nội dung kỹ thuật</td></tr>
+    <tr><td><b>Từ dưới lên</b></td><td>Làm mẫu tại An Giang, TP HCM cùng Sở Y tế; dùng kết quả để Sở báo cáo Bộ; Bộ thấy mô hình chạy thật trên phần mềm VNPT</td><td>VNPT tỉnh, TT DMS</td></tr>
+    <tr><td><b>Góp ý chính sách</b></td><td>Góp ý Luật Người cao tuổi sửa đổi, Nghị định hướng dẫn Luật Dân số, Nghị định sửa Nghị định 103/2017: đề nghị ghi nhận hồ sơ quản lý sức khỏe điện tử, chăm sóc tại nhà có công nghệ hỗ trợ</td><td>Ban CLSP, qua Tập đoàn</td></tr>
+  </table></div>
+
+  <h3>Kế hoạch làm việc với Trung tâm Thông tin y tế Quốc gia</h3>
+  <div class="tbl"><table>
+    <tr><th>Thời gian</th><th>Việc</th><th>Kết quả cần có</th></tr>
+    <tr><td class="num">12/2026</td><td>Đọc toàn văn Quyết định 2525/QĐ-BYT (cả phụ lục) và các văn bản liên quan; gửi văn bản đề nghị làm việc</td><td>Lịch làm việc; danh sách câu hỏi về phân vai với Bộ Công an, chuẩn dữ liệu, Nền tảng Trạm y tế xã</td></tr>
+    <tr><td class="num">Quý I/2027</td><td>Buổi làm việc: VNPT trình bày dữ liệu người cao tuổi đang có trên HMIS, đề xuất chuẩn kết nối và phạm vi thí điểm</td><td>Biên bản làm việc; đầu mối kỹ thuật hai bên</td></tr>
+    <tr><td class="num">Quý II/2027</td><td>Thử kết nối dữ liệu người cao tuổi từ HMIS tại An Giang lên hệ thống của Trung tâm</td><td>Dữ liệu một số xã lên được hệ thống của Bộ</td></tr>
+    <tr><td class="num">Quý III-IV/2027</td><td>Mở rộng ra 5 địa phương; báo cáo kết quả với Trung tâm và Cục Quản lý Khám, chữa bệnh</td><td>VNPT được nêu là đơn vị cung cấp dữ liệu tuyến xã trong báo cáo thí điểm</td></tr>
+    <tr><td class="num">Năm 2028</td><td>Đề xuất chuẩn kết nối thành hướng dẫn chung của Bộ</td><td>Phần mềm trạm của VNPT đạt chuẩn kết nối trước đối thủ</td></tr>
+  </table></div>
+  <div class="note">Cần hỏi rõ ngay từ buổi đầu: chức năng người cao tuổi sẽ nằm trong Nền tảng Trạm y tế xã của Bộ hay để phần mềm của doanh nghiệp làm và kết nối lên. Câu trả lời quyết định gói 1 bán được lâu dài hay chỉ là giải pháp tạm thời. Các mốc trên là đề xuất, chưa trao đổi với Trung tâm.</div>
+</section>
+
+<section class="tab" id="ke-hoach" hidden>
+  <h2>8. Kế hoạch</h2>
+  <p class="lead">Ngắn hạn là có tên trong kế hoạch thí điểm 2027 của địa phương và chạy được mô hình mẫu; trung hạn là có số liệu để nhân rộng; dài hạn là thành gói chuẩn khi Luật Người cao tuổi sửa đổi có hiệu lực.</p>
+  <h3>Ngắn hạn: tháng 12/2026 đến tháng 6/2027</h3>
+  <div class="tbl"><table>
+    <tr><th>Thời gian</th><th>Việc</th><th>Chủ trì</th><th>Kết quả cần có</th></tr>
+    <tr><td class="num">12/2026</td><td>Làm việc với VNPT và Sở Y tế 5 địa phương; lấy số liệu người cao tuổi, kế hoạch thí điểm của tỉnh</td><td>TT DMS, CLO, VNPT tỉnh</td><td>Nội dung y tế số có trong kế hoạch 2027 của ít nhất 2 địa phương</td></tr>
+    <tr><td class="num">12/2026</td><td>Cử chủ dòng SPDV; lập hồ sơ đề xuất dòng SPDV mới trên nền HIS, HMIS, Home &amp; Clinic (Phiếu đề xuất, Project Charter, Chiến lược, P&amp;L)</td><td>TT DMS; Ban CLSP thẩm định</td><td>Tên dòng, phạm vi 5 gói, nguồn lực, giá dự kiến</td></tr>
+    <tr><td class="num">12/2026 đến quý I/2027</td><td>Gửi văn bản và làm việc với Trung tâm Thông tin y tế Quốc gia, Cục Quản lý Khám, chữa bệnh (chi tiết ở mục 7)</td><td>Ban CLSP, TT DMS</td><td>Biên bản làm việc; rõ phân vai giữa nền tảng của Bộ và phần mềm VNPT</td></tr>
+    <tr><td class="num">Quý I/2027</td><td>Gói 1 và 2: phần người cao tuổi trên HMIS, HSSK; bảng điều hành trên HOC</td><td>Line Y tế dự phòng, nhóm HOC</td><td>Chạy tại một số xã ở An Giang</td></tr>
+    <tr><td class="num">Quý II/2027</td><td>Gói 3: phần lão khoa trên HIS tại một bệnh viện đang lên HIS 4.0; thử luồng ra viện về trạm</td><td>Line Khám chữa bệnh</td><td>Một bệnh viện và các trạm cùng địa bàn dùng chung hồ sơ</td></tr>
+    <tr><td class="num">Quý I/2027</td><td>Chọn đối tác thiết bị; khảo sát mức giá gia đình chấp nhận tại TP HCM</td><td>TT DMS, Ban CLSP</td><td>Một đối tác thiết bị; kết quả khảo sát giá</td></tr>
+    <tr><td class="num">Quý II/2027</td><td>Thử chăm sóc tại nhà có kết nối và AI gọi thăm hỏi</td><td>Team TMH, VNPT tỉnh</td><td>Một phường ở TP HCM; một xã ở An Giang hoặc Thái Nguyên</td></tr>
+  </table></div>
+  <h3>Trung hạn: tháng 7/2027 đến hết năm 2028</h3>
+  <div class="tbl"><table>
+    <tr><th>Thời gian</th><th>Việc</th><th>Kết quả cần có</th></tr>
+    <tr><td class="num">Quý III-IV/2027</td><td>Đo kết quả: tỷ lệ người cao tuổi được khám, số cảnh báo được xử lý, số hộ chịu trả tiền</td><td>Báo cáo để địa phương đưa vào đánh giá thí điểm</td></tr>
+    <tr><td class="num">Quý IV/2027</td><td>Giới thiệu mô hình tại các hoạt động APEC 2027 về kinh tế bạc, nếu có điều kiện</td><td>Mô hình VNPT được nêu là ví dụ của địa phương</td></tr>
+    <tr><td class="num">Năm 2028</td><td>Mở rộng trong 5 địa phương; gói 4 trên Home &amp; Clinic cho cơ sở chăm sóc tại TP HCM; đưa dòng SPDV ra thị trường với bảng giá chính thức</td><td>Hợp đồng dịch vụ với Sở Y tế tại các địa phương thí điểm; dòng SPDV có chỉ tiêu doanh thu riêng</td></tr>
+    <tr><td class="num">Năm 2028</td><td>Góp ý Luật Người cao tuổi sửa đổi về dữ liệu, chăm sóc tại nhà có công nghệ hỗ trợ</td><td>Kiến nghị qua Tập đoàn gửi Bộ Y tế</td></tr>
+  </table></div>
+  <h3>Dài hạn: năm 2029 đến 2030, hướng tới 2035</h3>
+  <div class="tbl"><table>
+    <tr><th>Hướng</th><th>Nội dung</th><th>Điều kiện</th></tr>
+    <tr><td>Dòng SPDV toàn quốc</td><td>Bán dòng SPDV chăm sóc người cao tuổi cho 34 tỉnh, thành phố, kèm theo HIS, HMIS, Home &amp; Clinic</td><td>Thí điểm được đánh giá tốt; Luật sửa đổi có hiệu lực</td></tr>
+    <tr><td>Nền tảng chăm sóc tại nhà</td><td>Một nền tảng nối thiết bị, trạm y tế, bệnh viện, nhà thuốc, cấp cứu ngoại viện</td><td>Có danh mục dịch vụ được ngân sách hoặc bảo hiểm chi trả</td></tr>
+    <tr><td>Dữ liệu người cao tuổi</td><td>Cung cấp phân tích từ dữ liệu đã khử nhận dạng cho địa phương, bảo hiểm, doanh nghiệp</td><td>Tuân thủ quy định dữ liệu; có khung chia sẻ dữ liệu của tỉnh</td></tr>
+    <tr><td>Sẵn sàng cho bảo hiểm chăm sóc dài hạn</td><td>Phần mềm ghi nhận dịch vụ chăm sóc để thanh toán</td><td>Nhà nước ban hành bảo hiểm chăm sóc dài hạn</td></tr>
+  </table></div>
+  <div class="note">Các mốc là đề xuất, xếp theo thời hạn hai năm đánh giá thí điểm của Chính phủ và các mốc chính sách đã công bố. Chưa có ước tính doanh thu vì chưa có giá và số người cao tuổi từng địa phương.</div>
+</section>
+
+<section class="tab" id="rui-ro" hidden>
+  <h2>9. Rủi ro, kiểm chứng, nguồn</h2>
+  <h3>Kết quả rà lại số liệu và căn cứ (23/11/2026)</h3>
+  <div class="tbl"><table>
+    <tr><th>Nhóm</th><th>Kết quả rà</th></tr>
+    <tr><td>Số liệu Statista (mục 3)</td><td>Khớp với trang Statista đọc trực tiếp ngày 23/11/2026. Các tỷ lệ so sánh (5 lần, 91 lần, 2,7%) do tôi tính từ các số đó</td></tr>
+    <tr><td>Số liệu người cao tuổi trong nước</td><td>Khớp với bài Chinhphu.vn và Sức khỏe & Đời sống ngày 16/11/2026; đã bổ sung tỷ lệ khám định kỳ 69% và lập hồ sơ 80% từ Báo Đầu tư. Số người có BHYT hai nguồn ghi khác nhau, đã nêu cả hai</td></tr>
+    <tr><td>Số liệu VNPT (5.417 trạm, 93%, phân bổ theo tỉnh)</td><td>Khớp với báo cáo nghiên cứu thị trường của Ban CLSP và KH SXKD V5.4. Số theo tỉnh là dự thảo phân bổ 2027, không phải doanh thu thực hiện</td></tr>
+    <tr><td>Quyết định 383/QĐ-TTg</td><td>Đã xác nhận ngày 21/02/2025 và các chỉ tiêu 90%, 50%, 100%</td></tr>
+    <tr><td>Quyết định 2525/QĐ-BYT</td><td>Mới bổ sung; đã đọc phần phân công, chưa đọc hết phụ lục</td></tr>
+    <tr><td>Quyết định 1709/QĐ-BYT</td><td>Đã sửa cách ghi: văn bản thuộc Chương trình mục tiêu quốc gia, Nền tảng Trạm y tế xã là một nội dung trong đó; chưa đọc toàn văn</td></tr>
+    <tr><td>Chưa kiểm chứng được</td><td>Luật Người cao tuổi 2009, Quyết định 1579/QĐ-TTg, quy định trợ cấp hưu trí xã hội, số hiệu Luật Trí tuệ nhân tạo, Chỉ thị 35 (chỉ có qua báo), Quyết định 3028/QĐ-BYT ngày 29/9/2026 và Kế hoạch 99/KH-UBND của TP HCM (không mở được)</td></tr>
+    <tr><td>Viết theo hiểu biết chung</td><td>Bảng mô hình từng nước ở mục 4; cột kinh tế, xã hội của 5 địa phương ở mục 5</td></tr>
+  </table></div>
+  <h3>Rủi ro</h3>
+  <div class="tbl"><table>
+    <tr><th>Rủi ro</th><th>Cách ứng phó</th></tr>
+    <tr><td>Chưa có bảo hiểm chăm sóc dài hạn, nguồn trả tiền chính ở Nhật Bản, Hàn Quốc</td><td>Giai đoạn đầu dựa vào ngân sách địa phương và thuê bao gia đình</td></tr>
+    <tr><td>Dữ liệu sức khỏe người cao tuổi đưa lên VNeID; nền tảng quốc gia có thể làm luôn phần quản lý</td><td>Làm phần nghiệp vụ tại trạm và tại nhà, kết nối lên nền tảng quốc gia thay vì cạnh tranh</td></tr>
+    <tr><td>Thiết bị đo và AI sàng lọc có thể phải xin phép như trang thiết bị y tế</td><td>Dùng thiết bị đã được phép lưu hành; hỏi pháp chế trước khi thử nghiệm</td></tr>
+    <tr><td>Người cao tuổi nông thôn ít dùng điện thoại thông minh</td><td>Gói tại nhà chạy được bằng cuộc gọi thoại và nút bấm</td></tr>
+    <tr><td>Chưa biết gia đình chịu trả bao nhiêu</td><td>Khảo sát giá tại TP HCM trong quý I/2027</td></tr>
+  </table></div>
+  <h3>Điểm chưa có số liệu</h3>
+  <ul>
+    <li>Số người cao tuổi và cơ sở chăm sóc của Hà Nội, Đà Nẵng, Thái Nguyên, An Giang.</li>
+    <li>Quy mô kinh tế bạc của Việt Nam bằng tiền.</li>
+    <li>Tỷ lệ người cao tuổi có bệnh mạn tính, số nhân lực lão khoa.</li>
+    <li>Nội dung đầy đủ của infographic VnExpress (chỉ đọc được đoạn mở đầu và ảnh 5 địa phương).</li>
+  </ul>
+  <h3>Số liệu các nguồn chưa khớp nhau</h3>
+  <ul>
+    <li>Năm vào giai đoạn dân số già: Chinhphu.vn ghi 2034, Sức khỏe & Đời sống ghi 2036.</li>
+    <li>Đề án kinh tế bạc: đến năm 2035 (Chinhphu.vn) hoặc đến năm 2030 (Sức khỏe & Đời sống); cả hai ghi tầm nhìn 2045.</li>
+    <li>Người cao tuổi TP HCM: 1,57 triệu (VOH, 11/2026) và khoảng 1,7 triệu (Tuổi Trẻ, 11/2025).</li>
+    <li>Tỷ lệ người từ 65 tuổi năm 2024: Statista có hai số, 9,05% và 9,3%, từ hai bộ số liệu khác nhau.</li>
+    <li>Người cao tuổi có BHYT: khoảng 14,1 triệu (11/2026) và gần 15,7 triệu (8/2026).</li>
+    <li>Thời điểm trình Luật Người cao tuổi sửa đổi: cuối 2027 hoặc đầu 2028 (Sức khỏe & Đời sống) và tháng 10/2028 (PLO).</li>
+    <li>Cơ quan chủ trì cơ sở dữ liệu người cao tuổi: Trung tâm Thông tin y tế Quốc gia (Quyết định 2525/QĐ-BYT) và Bộ Công an (Hội nghị 8/2026).</li>
+  </ul>
+  <h3>Nguồn</h3>
+  <ul>
+    <li><a href="https://xaydungchinhsach.chinhphu.vn/tong-thuat-hoi-nghi-doi-thoai-chinh-sach-phat-trien-he-sinh-thai-kinh-te-bac-119261116085554021.htm">Chinhphu.vn: Tổng thuật Hội nghị đối thoại chính sách phát triển hệ sinh thái kinh tế bạc, 16/11/2026</a></li>
+    <li><a href="https://vnexpress.net/kinh-te-bac-co-hoi-tu-16-5-trieu-nguoi-cao-tuoi-5147144.html">VnExpress: Kinh tế bạc, cơ hội từ 16,5 triệu người cao tuổi, 23/11/2026</a></li>
+    <li><a href="https://suckhoedoisong.vn/pho-thu-tuong-se-thi-diem-mo-hinh-kinh-te-bac-tai-5-dia-phuong-169261116160926464.htm">Sức khỏe & Đời sống: Thí điểm mô hình kinh tế bạc tại 5 địa phương</a></li>
+    <li><a href="https://suckhoedoisong.vn/bo-y-te-de-xuat-sua-doi-luat-nguoi-cao-tuoi-thuc-day-kinh-te-bac-169261116161916463.htm">Sức khỏe & Đời sống: Bộ Y tế đề xuất sửa đổi Luật Người cao tuổi</a></li>
+    <li><a href="https://voh.com.vn/kinh-te/tp-ho-chi-minh-thuc-day-xay-dung-he-sinh-thai-kinh-te-bac-thich-ung-gia-hoa-dan-so-680580.html">VOH: TP HCM thúc đẩy hệ sinh thái kinh tế bạc</a></li>
+    <li><a href="https://tuoitre.vn/gia-hoa-dan-so-nhanh-tp-hcm-khuyen-khich-mo-co-so-cham-soc-ban-tru-sang-di-chieu-ve-20251127161300382.htm">Tuổi Trẻ: TP HCM khuyến khích cơ sở chăm sóc bán trú</a></li>
+    <li><a href="https://hanoionline.vn/ha-noi-duoc-chon-lam-mo-hinh-thi-diem-kinh-te-bac-246261116181724114.htm">Hà Nội Online: Hà Nội được chọn thí điểm</a></li>
+    <li><a href="https://fsi.stanford.edu/news/six-lessons-asia-using-ai-aging-place">Viện FSI, Đại học Stanford: Sáu bài học từ châu Á về dùng AI cho người cao tuổi sống tại nhà (bài tiếng Anh)</a></li>
+    <li><a href="https://thuvienphapluat.vn/van-ban/Van-hoa-Xa-hoi/Quyet-dinh-2525-QD-BYT-2025-Ke-hoach-thuc-hien-Chien-luoc-quoc-gia-ve-nguoi-cao-tuoi-den-2035-668719.aspx">Quyết định 2525/QĐ-BYT ngày 08/8/2025 (Thư viện Pháp luật)</a></li>
+    <li><a href="https://luatvietnam.vn/chinh-sach/quyet-dinh-383-qd-ttg-2025-chien-luoc-quoc-gia-ve-nguoi-cao-tuoi-den-nam-2035-390705-d1.html">Quyết định 383/QĐ-TTg ngày 21/02/2025 (LuatVietnam)</a></li>
+    <li><a href="https://baodautu.vn/xay-dung-he-sinh-thai-kinh-te-bac-hoan-thien-du-lieu-quoc-gia-ve-nguoi-cao-tuoi-d675358.html">Báo Đầu tư, 17/8/2026: hoàn thiện dữ liệu quốc gia về người cao tuổi</a></li>
+    <li><a href="https://plo.vn/yeu-cau-phat-trien-mo-hinh-sang-don-di-toi-dua-ve-de-cham-soc-nguoi-cao-tuoi-post900786.html">PLO: kế hoạch của Bộ Y tế thực hiện Chỉ thị 35</a></li>
+    <li><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/34-byt.signed.pdf">Thông tư của Bộ Y tế hướng dẫn Chương trình mục tiêu quốc gia 2026-2035 (bản trên Cổng Chính phủ)</a></li>
+    <li>Statista, đọc ngày 23/11/2026: đường dẫn đặt trong các bảng ở mục 3; cơ cấu tuổi tại <a href="https://www.statista.com/statistics/444599/age-structure-in-vietnam/">Cơ cấu tuổi của Việt Nam 2014-2024</a>.</li>
+    <li>Nội bộ VNPT: KH SXKD 2027 V5.4 của TT DMS; báo cáo nghiên cứu thị trường Y tế số của Ban CLSP.</li>
+  </ul>
+</section>
+
+</div></main>
+
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('nav.tabs button'));
+  var secs=[].slice.call(document.querySelectorAll('section.tab'));
+  function show(id,scroll){
+    if(!document.getElementById(id)) id='tong-quan';
+    secs.forEach(function(s){s.hidden=(s.id!==id)});
+    btns.forEach(function(b){var on=b.dataset.t===id;b.setAttribute('aria-selected',on?'true':'false');if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+    if(scroll) window.scrollTo(0,0);
+  }
+  function vn(x){return Number(x).toLocaleString('vi-VN',{maximumFractionDigits:2})}
+  [].forEach.call(document.querySelectorAll('.bars'),function(el){
+    var items=JSON.parse(el.dataset.items),unit=el.dataset.unit||'',hl=el.dataset.hl||'',mark=el.dataset.mark;
+    var max=Number(el.dataset.max)||Math.max.apply(null,items.map(function(i){return Math.max(i[1],i[2]||0)}));
+    function row(label,v,cls,sub){
+      var r=document.createElement('div');r.className='brow'+(sub?' sub':'');
+      var lb=document.createElement('span');lb.className='lb';lb.textContent=label;
+      var tr=document.createElement('span');tr.className='tr';
+      var fl=document.createElement('span');fl.className='fl'+(cls?' '+cls:'');fl.style.width=(v/max*100)+'%';tr.appendChild(fl);
+      if(mark){var mk=document.createElement('span');mk.className='mk';mk.style.left=(mark/max*100)+'%';tr.appendChild(mk)}
+      var vl=document.createElement('span');vl.className='vl';vl.textContent=vn(v)+unit;
+      r.appendChild(lb);r.appendChild(tr);r.appendChild(vl);el.appendChild(r);
+    }
+    el.style.display='flex';el.style.flexDirection='column';el.style.gap='8px';
+    items.forEach(function(i){
+      if(i.length>2){row(i[0],i[1],'',false);row('',i[2],'b2',true)}
+      else row(i[0],i[1],(hl==='*'||hl===i[0])?'hl':'',false);
+    });
+  });
+  (function(){
+    var s=document.getElementById('ln65');if(!s)return;
+    var d=[6.28,6.45,6.61,6.77,6.98,7.25,7.57,7.89,8.23,8.62,9.05],y0=2014,NS='http://www.w3.org/2000/svg';
+    var L=44,R=600,T=24,B=190,lo=5,hi=10;
+    function X(i){return L+(R-L)*i/(d.length-1)}function Y(v){return B-(B-T)*(v-lo)/(hi-lo)}
+    function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e}
+    for(var g=5;g<=10;g++){el('line',{x1:L,x2:R,y1:Y(g),y2:Y(g),stroke:'var(--line)','stroke-width':1});el('text',{x:L-8,y:Y(g)+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'},g+'%')}
+    var pts=d.map(function(v,i){return X(i)+','+Y(v)}).join(' ');
+    el('polygon',{points:L+','+B+' '+pts+' '+R+','+B,fill:'var(--accent-soft)'});
+    el('polyline',{points:pts,fill:'none',stroke:'var(--accent)','stroke-width':2.5,'stroke-linejoin':'round'});
+    d.forEach(function(v,i){
+      el('circle',{cx:X(i),cy:Y(v),r:i===d.length-1?4.5:3,fill:'var(--accent)'});
+      el('text',{x:X(i),y:B+18,'text-anchor':'middle','font-size':11,fill:'var(--muted)'},y0+i);
+      if(i===0||i===d.length-1||i===5) el('text',{x:X(i)+(i===0?6:0),y:Y(v)-10,'text-anchor':i===d.length-1?'end':(i===0?'start':'middle'),'font-size':12,'font-weight':600,fill:'var(--fg)'},vn(v)+'%');
+    });
+  })();
+  btns.forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.t;show(b.dataset.t,true)})});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),false)});
+  show(location.hash.slice(1)||'tong-quan',false);
+})();
+</script>
+
+</body></html>
